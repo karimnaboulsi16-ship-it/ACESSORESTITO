@@ -1,0 +1,6 @@
+{
+  "name": "Clube Privê 18+ — Comunidade VIP Exclusiva",
+  "description": "Página de vendas da comunidade VIP exclusiva para maiores de 18 anos com acesso a conteúdos exclusivos, bastidores e sessões privadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
