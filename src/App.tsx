@@ -5,6 +5,7 @@ import { PreviewPlayerModal } from './components/PreviewPlayerModal';
 import { FooterSection } from './components/FooterSection';
 import { HERO_PREVIEW_ITEM } from './data/vipCatalog';
 import type { ExclusiveItem } from './utils/vipLogic';
+import { trackMetaEvent } from './utils/metaTracking';
 
 const AGE_STORAGE_KEY = 'clube_prive_age_verified_18';
 
@@ -20,6 +21,10 @@ export default function App() {
       return false;
     }
   });
+
+  useEffect(() => {
+    trackMetaEvent('ViewContent', { contentName: 'Comunidade VIP 18+' });
+  }, []);
 
   useEffect(() => {
     try {

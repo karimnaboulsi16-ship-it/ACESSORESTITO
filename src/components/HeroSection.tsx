@@ -1,6 +1,7 @@
 import React from 'react';
 import { Play } from 'lucide-react';
 import type { ExclusiveItem } from '../utils/vipLogic';
+import { trackMetaEvent } from '../utils/metaTracking';
 
 interface HeroSectionProps {
   heroItem: ExclusiveItem;
@@ -39,6 +40,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               href="https://pay.sharkautomacoes.com/a2401f85"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackMetaEvent('InitiateCheckout', { contentName: heroItem.title })
+              }
               aria-label="Clique aqui para assistir e acessar a página VIP em nova aba"
               className="group relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-rose-200/20 bg-[#2b0308] text-left shadow-2xl transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d598]"
             >
