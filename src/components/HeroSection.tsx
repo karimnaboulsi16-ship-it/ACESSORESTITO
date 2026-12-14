@@ -28,6 +28,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             >
               ACHEI AS MELHORES DELA
             </h1>
+            <p className="mt-3 text-base font-medium text-rose-100/90 md:text-lg">
+              Acesso imediato e renovação diária
+            </p>
           </div>
 
           {/* Centered Video Card Underneath with 4 Attached Previews */}
