@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play } from 'lucide-react';
+import { Lock, Check, ArrowRight } from 'lucide-react';
 import type { ExclusiveItem } from '../utils/vipLogic';
 import { trackMetaEvent } from '../utils/metaTracking';
 
@@ -10,12 +10,39 @@ interface HeroSectionProps {
   onJoinClick: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  heroItem,
-  onOpenPreview,
-}) => {
+const PREVIEW_PHOTOS = [
+  {
+    src: '/assets/aistudio/magrinha-puta-dando-pra-tr-s-homens-20-blurred-blurred_439e3da8.jpg',
+    alt: 'Prévia bloqueada 1',
+  },
+  {
+    src: '/assets/aistudio/images__4_-blurred-blurred_1c127abb.jpg',
+    alt: 'Prévia bloqueada 2',
+  },
+  {
+    src: '/assets/aistudio/images__6_-blurred-blurred_93550412.jpg',
+    alt: 'Prévia bloqueada 3',
+  },
+  {
+    src: '/assets/aistudio/images__5_-blurred-blurred_bbebd2f2.jpg',
+    alt: 'Prévia bloqueada 4',
+  },
+];
+
+const VIP_INCLUDED_ITEMS = [
+  'Ligação de vídeo',
+  '+1000 fotos',
+  'Pedidos personalizados',
+  'Realiza fetiche',
+  'Sem censura',
+  'Triplo',
+  'Bi',
+  'Lésbica',
+];
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ heroItem }) => {
   return (
-    <section id="topo" className="relative pt-10 pb-14 md:pt-14 md:pb-16">
+    <section id="topo" className="relative pt-10 pb-14 md:pt-14 md:pb-20">
       <div className="mx-auto max-w-6xl px-6">
         <div
           id="previa"
@@ -34,72 +61,69 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </p>
           </div>
 
-          {/* Centered Video Card Underneath with 4 Attached Previews */}
+          {/* 4 Locked Preview Photos */}
           <div className="w-full max-w-3xl">
-            <a
-              href="https://pay.sharkautomacoes.com/a2401f85"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackMetaEvent('InitiateCheckout', { contentName: heroItem.title })
-              }
-              aria-label="Clique aqui para assistir e acessar a página VIP em nova aba"
-              className="group relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-rose-200/20 bg-[#2b0308] text-left shadow-2xl transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5d598]"
-            >
-              {/* 2x2 Grid of Attached Previews */}
-              <div
-                aria-hidden="true"
-                className="grid h-full w-full grid-cols-2 grid-rows-2 gap-0.5 bg-[#2b0308]"
+            <div className="grid aspect-[16/9] w-full grid-cols-2 grid-rows-2 gap-1.5 overflow-hidden rounded-xl border border-rose-200/20 bg-[#2b0308] p-1.5 shadow-2xl">
+              {PREVIEW_PHOTOS.map((photo) => (
+                <div
+                  key={photo.src}
+                  className="relative h-full w-full overflow-hidden rounded-lg bg-[#220205]"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[#190104]/45"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#f5d598]/55 bg-[#2b0308]/85 text-[#f5d598] shadow-lg">
+                      <Lock className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section Below Photos: Included Items + Green Checkout CTA */}
+          <div className="w-full max-w-2xl rounded-xl border border-rose-200/15 bg-[#360308]/90 px-6 py-7 shadow-xl md:px-10">
+            <ul className="grid grid-cols-1 gap-x-8 text-left sm:grid-cols-2">
+              {VIP_INCLUDED_ITEMS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 border-b border-rose-200/15 py-2.5 text-base font-medium text-white"
+                >
+                  <Check
+                    className="h-5 w-5 shrink-0 text-[#4ade80]"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7">
+              <a
+                href="https://pay.sharkautomacoes.com/a2401f85"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackMetaEvent('InitiateCheckout', {
+                    contentName: heroItem.title,
+                  })
+                }
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#15803d] px-6 py-4 text-sm font-bold tracking-wide text-white shadow-lg transition-colors duration-150 hover:bg-[#16a34a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:text-base whitespace-nowrap"
               >
-                <img
-                  src="/assets/aistudio/magrinha-puta-dando-pra-tr-s-homens-20-blurred-blurred_439e3da8.jpg"
-                  alt="Prévia exclusiva 1"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <img
-                  src="/assets/aistudio/images__4_-blurred-blurred_1c127abb.jpg"
-                  alt="Prévia exclusiva 2"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <img
-                  src="/assets/aistudio/images__6_-blurred-blurred_93550412.jpg"
-                  alt="Prévia exclusiva 3"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <img
-                  src="/assets/aistudio/images__5_-blurred-blurred_bbebd2f2.jpg"
-                  alt="Prévia exclusiva 4"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-              </div>
-
-              {/* Contrast Scrim */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#190104]/95 via-[#220205]/45 to-[#190104]/30"
-              />
-
-              {/* Centered Play Indicator */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                <span className="inline-flex items-center gap-2.5 rounded-md bg-[#f5d598] px-5 py-3 text-xs font-bold tracking-wider text-[#2b0308] shadow-md transition-colors group-hover:bg-[#fbe6bd]">
-                  <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                  <span>CLIQUE AQUI PARA ASSISTIR</span>
-                </span>
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 text-left">
-                <p className="text-xs font-medium text-[#f5d598]">
-                  {heroItem.releaseInfo}
-                </p>
-              </div>
-            </a>
+                <span>QUERO ACESSAR AGORA</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   );
