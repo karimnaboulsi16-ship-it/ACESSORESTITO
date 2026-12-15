@@ -109,7 +109,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heroItem }) => {
 
             <div className="mt-7">
               <a
-                href="https://pay.sharkautomacoes.com/a2401f85"
+                href="https://www.crownbot.com.br/c/acessorestrito"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
