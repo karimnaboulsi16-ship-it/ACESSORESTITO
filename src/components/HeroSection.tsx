@@ -32,6 +32,7 @@ const PREVIEW_PHOTOS = [
 const VIP_INCLUDED_ITEMS = [
   'Ligação de vídeo',
   '+1000 fotos',
+  '+1000 vídeos',
   'Pedidos personalizados',
   'Realiza fetiche',
   'Sem censura',
