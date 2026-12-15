@@ -2,7 +2,7 @@ import {
   buildMetaGraphPayload,
   isValidPixelId,
   validateMetaCapiInput,
-} from '../src/utils/metaCapi';
+} from '../src/utils/metaCapi.ts';
 
 interface ServerlessReq {
   method?: string;
